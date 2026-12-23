@@ -1,5 +1,6 @@
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -141,6 +142,16 @@ def main():
 
     for name, args, expected in exact_cases:
         expect_exact(name, args, expected)
+
+    # Command names inside longer words are comments, as the README says.
+    with tempfile.TemporaryDirectory() as directory:
+        recipe = Path(directory) / "preserve.gstr"
+        recipe.write_text("Preserve the lemons. Note the aftertaste.\n", encoding="utf-8")
+        expect_exact(
+            "Gastronomy words containing commands",
+            ["Gastronomy/interpreter.py", str(recipe)],
+            "",
+        )
 
     visualizer_cases = [
         (

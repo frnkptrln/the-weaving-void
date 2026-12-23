@@ -1,10 +1,11 @@
 # Clockwork
 
-**Clockwork** is an esoteric programming language based on the concept of a multi-register mechanical machine (a Turing-complete Minsky register machine). It breaks away from Brainfuck's linear tape and embraces direct, named control over distinct geometric "cogs" (registers).
+**Clockwork** is an esoteric programming language based on the concept of a multi-register mechanical machine (in the manner of a Minsky register machine). It breaks away from Brainfuck's linear tape and embraces direct, named control over distinct geometric "cogs" (registers).
 
 ## Language Specification
 
 Memory consists of infinitely many 32-bit unsigned integer registers accessed by their integer ID (0, 1, 2...). 
+A program names its registers by literal ID, so it can only reach finitely many of them. With 32-bit values that makes every program a finite-state machine: Clockwork as implemented is not Turing-complete, unlike a Minsky machine with unbounded registers.
 The machine maintains a **Selected Cog**, which focuses on one register at a time. All operations happen on the currently selected register.
 
 ### Instructions

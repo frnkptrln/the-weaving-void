@@ -26,17 +26,14 @@ python3 interpreter.py path/to/hello.vtx
 ```
 
 ## Example: hello.vtx
-A compact fragment from the full "Hello, World!" example:
+The opening of the full "Hello, World!" example, which prints `Hel`:
 ```vortex
-# H
-^^^^^^^^ ⟪ > ^^^^^^^^ < v ⟫ > ^ !
-# e
-^^^^^^^ !
-# l
-^^^^^^^ ! !
-# o
-^^^ !
-# ... and so on
+# 'H' (72): 8 * 9
+^^^^^^^^ ⟪ > ^^^^^^^^^ < v ⟫ > ! * <
+# 'e' (101): 10 * 10 + 1
+^^^^^^^^^^ ⟪ > ^^^^^^^^^^ < v ⟫ > ^ ! * <
+# 'l' (108): 11 * 10 - 2
+^^^^^^^^^^^ ⟪ > ^^^^^^^^^^ < v ⟫ > vv ! * <
 ```
 Run `examples/hello.vtx` for the complete program.
 
