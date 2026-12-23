@@ -31,6 +31,26 @@ bank has no unused sentence for an instruction. Extending coverage requires
 authoring and checking more candidates. The bank encodes a small set of
 choices, not a general solution to construction from meaning or trace.
 
+## A second word from the same bank
+
+The bank was written for `VOID`. Without a new or changed sentence, and in its
+existing order, it also carries `VIVID`:
+
+```bash
+python3 -m weaves.subtext.weaver weaves/subtext/construction/vivid.mrg --bank weaves/subtext/construction/sentences.json
+python3 Marginalia/interpreter.py weaves/subtext/construction/vivid.mrg
+```
+
+The first command reproduces `vivid_carrier.md`, the same garden story told at
+greater length; the second emits `VIVID`, recorded in `vivid.trace.txt`. Here
+the starting point was the trace: each letter becomes `note`, `quote`, and a
+`forget` before the next one. The weaver still only sees the resulting thread.
+
+The bank sets the limit. It offers the letters `V`, `O`, `I` and `D` twice
+each, and no sentence for `echo` or a loop, so every printed character uses up
+one of its five `quote` sentences. Five characters is the longest trace it can
+carry. `VIVID` spends all five, and all four `forget` sentences.
+
 ## Edit and repair the story
 
 `draft.md` changes the first final word from `spaces` to `paths`, leaving its
