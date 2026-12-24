@@ -20,7 +20,7 @@
 <script>
 'use strict';
 const data=JSON.parse(document.getElementById('weave-data').textContent);
-const $=id=>document.getElementById(id);let step=0;
+const $=id=>document.getElementById(id);let step=0,shown;
 const current=()=>data.cases[$('variant').value+'/'+$('reader').value];
 const visible=text=>text.replace(/\x00/g,'␀');
 function render(){const item=current(),state=item.states[step],reading=step?item.readings[state.executed]:null;
@@ -32,9 +32,11 @@ function render(){const item=current(),state=item.states[step],reading=step?item
  $('cells').replaceChildren();const addresses=[...new Set([-32,0,32,state.pointer,...Object.keys(state.margins).map(Number)])].sort((a,b)=>a-b);for(const address of addresses){const values=state.margins[address]||[],sum=((values.reduce((a,b)=>a+b,0)%256)+256)%256;const cell=document.createElement('div');cell.className='cell'+(state.pointer===address?' active':'');const label=document.createElement('span');label.textContent=address;const value=document.createElement('strong');value.textContent=sum;cell.append(label,value);cell.setAttribute('aria-label','Address '+address+', value '+sum+(address===state.pointer?', current pointer':''));$('cells').append(cell)}
  $('output').textContent=visible(state.output)||'∅';$('output').setAttribute('aria-label','Program output: '+(state.output?state.output.replace(/\x00/g,'NUL '):'empty'));
 }
-function load(){const item=current();$('surface').replaceChildren();item.readings.forEach((r,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.className='sentence';b.textContent=r.sentence;b.addEventListener('click',()=>{step=i+1;render()});li.append(b);$('surface').append(li)});$('raw').textContent=item.surface;$('program').textContent=item.program;$('provenance').textContent=JSON.stringify(item.witness,null,2);$('variant-note').textContent={original:'At sentence 6, the chosen reader turns toward the western G or the eastern N. The unchosen value remains in memory.',reflow:'Only whitespace changes. Sentence features, extracted instructions and both outputs remain identical.', 'one-letter':'“bearing” has seven letters. The turn becomes 31, so both readers miss the stored values and quote an empty margin: NUL, then O.'}[$('variant').value];render()}
+function load(){const item=shown=current();$('surface').replaceChildren();item.readings.forEach((r,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.className='sentence';b.textContent=r.sentence;b.addEventListener('click',()=>{step=i+1;render()});li.append(b);$('surface').append(li)});$('raw').textContent=item.surface;$('program').textContent=item.program;$('provenance').textContent=JSON.stringify(item.witness,null,2);$('variant-note').textContent={original:'At sentence 6, the chosen reader turns toward the western G or the eastern N. The unchosen value remains in memory.',reflow:'Only whitespace changes. Sentence features, extracted instructions and both outputs remain identical.', 'one-letter':'“bearing” has seven letters. The turn becomes 31, so both readers miss the stored values and quote an empty margin: NUL, then O.'}[$('variant').value];render()}
 for(const id of ['reader','variant'])$(id).addEventListener('change',load);
 $('position').addEventListener('input',e=>{step=Number(e.target.value);render()});$('reset').onclick=()=>{step=0;render()};$('back').onclick=()=>{step=Math.max(0,step-1);render()};$('next').onclick=()=>{step=Math.min(current().states.length-1,step+1);render()};$('finish').onclick=()=>{step=current().states.length-1;render()};
 $('witness').onclick=()=>{const item=current(),url=URL.createObjectURL(new Blob([JSON.stringify(item,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='crossing-'+$('variant').value+'-'+$('reader').value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 load();
+// Back can put the menus and the slider where they were after this script has run: follow them.
+addEventListener('pageshow',()=>{const kept=Number($('position').value);if(kept!==step||shown!==current()){step=kept;load()}});
 </script></body></html>
