@@ -41,15 +41,19 @@ python3 -m weaves.subtext.weaver weaves/subtext/construction/vivid.mrg --bank we
 python3 Marginalia/interpreter.py weaves/subtext/construction/vivid.mrg
 ```
 
-The first command reproduces `vivid_carrier.md`, the same garden story told at
-greater length; the second emits `VIVID`, recorded in `vivid.trace.txt`. Here
-the starting point was the trace: each letter becomes `note`, `quote`, and a
-`forget` before the next one. The weaver still only sees the resulting thread.
+The first command reproduces `vivid_carrier.md`: fourteen sentences, ten of them
+shared with `carrier.md` and four taken from the alternatives. Whether the
+longer surface still reads as the garden story is for a reader to judge. The
+second command emits `VIVID`, recorded in `vivid.trace.txt`.
 
-The bank sets the limit. It offers the letters `V`, `O`, `I` and `D` twice
-each, and no sentence for `echo` or a loop, so every printed character uses up
-one of its five `quote` sentences. Five characters is the longest trace it can
-carry. `VIVID` spends all five, and all four `forget` sentences.
+Here the word came first, chosen from what the bank can spell, and the thread
+was written by hand: each letter becomes `note`, `quote`, and a `forget` before
+the next one. The weaver still only sees the resulting thread.
+
+The bank sets the limit. As single notes it offers the letters `V`, `O`, `I` and
+`D` twice each, and no sentence for `echo` or a loop, so every printed character
+uses up one of its five `quote` sentences. Five characters is the longest trace
+it can carry. `VIVID` spends all five, and all four `forget` sentences.
 
 ## Edit and repair the story
 
