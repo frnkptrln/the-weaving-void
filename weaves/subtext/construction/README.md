@@ -60,7 +60,7 @@ it can carry. `VIVID` spends all five, and all four `forget` sentences.
 `draft.md` changes the first final word from `spaces` to `paths`, leaving its
 ten-word sentence one letter short of the desired operand. The authoring
 checker identifies `note 85` where the target requires `note 86`. The repair
-tool restores the committed carrier with one sentence replacement, selected
+tool restores `carrier.md` with one sentence replacement, selected
 by minimum word-token distance from the bank:
 
 ```bash
