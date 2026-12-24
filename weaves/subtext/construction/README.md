@@ -8,7 +8,7 @@ and work to become a living place. It carries the same Marginalia thread and
 `sentences.json` is an ordered bank of authored candidate sentences. For each
 target instruction, the weaver chooses the first unused matching sentence in
 bank order. It writes one sentence per line. The first eleven candidates form
-the committed surface; later candidates offer alternatives for each distinct
+`carrier.md`; later candidates offer alternatives for each distinct
 instruction. Reordering the bank can change the surface while preserving the
 thread, though coherence must still be judged by a reader.
 
