@@ -26,9 +26,7 @@ def interpret(file_path):
         match_found = False
         for token, bf_char in tokens:
             if lower_source.startswith(token, i):
-                # Whole words only: "Preserve" is a comment, not "Serve"
-                if i > 0 and lower_source[i - 1].isalpha():
-                    continue
+                # Ensure word boundary (must not be followed by alphabet)
                 end_pos = i + len(token)
                 if end_pos == len(lower_source) or not lower_source[end_pos].isalpha():
                     bf_code += bf_char

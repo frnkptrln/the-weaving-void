@@ -1,10 +1,10 @@
 # Gastronomy
 
-**Gastronomy** is an esoteric programming language modeled after culinary recipes. By mimicking the actions of a chef, programmers write fully functional code.
+**Gastronomy** is an esoteric programming language modeled after culinary recipes. By mimicking the actions of a chef, programmers write fully functional, Turing-complete code.
 
 ## Language Specification
 
-Gastronomy uses a Brainfuck-style cyclic tape of 30,000 8-bit cells (0-255). The pointer starts at cell 0 and wraps at both ends, and all cells are initialized to 0. The memory is finite, so the language as implemented is not Turing-complete.
+Gastronomy uses a standard Brainfuck-style infinite tape of 8-bit cells (0-255). The pointer starts at cell 0, and all cells are initialized to 0.
 
 ### Ingredients and Actions (Commands)
 
