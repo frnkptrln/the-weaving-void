@@ -224,6 +224,24 @@ class SubtextWeaverTests(unittest.TestCase):
         self.assertEqual(trace.getvalue(), "VOID")
         self.assertEqual(trace.getvalue(), (construction / "trace.txt").read_text(encoding="utf-8").rstrip("\n"))
 
+    def test_construction_bank_also_carries_vivid(self):
+        folder = HERE / "construction"
+        bank = json.loads((folder / "sentences.json").read_text(encoding="utf-8"))
+        source = (folder / "vivid.mrg").read_text(encoding="utf-8")
+        carrier = (folder / "vivid_carrier.md").read_text(encoding="utf-8")
+        self.assertEqual(weave_thread(source, bank), carrier)
+        self.assertEqual(extract_program(carrier), source)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            MarginaliaInterpreter(source).run()
+        self.assertEqual(output.getvalue() + "\n",
+                         (folder / "vivid.trace.txt").read_text(encoding="utf-8"))
+        # Every quote and forget sentence is spent; no loop or echo is on offer.
+        opcodes = [extract_program(sentence).split()[0] for sentence in bank]
+        self.assertEqual(set(opcodes), {"note", "quote", "forget"})
+        for opcode in ("quote", "forget"):
+            self.assertEqual(opcodes.count(opcode), source.split().count(opcode))
+
     def test_reordering_construction_bank_changes_prose_but_preserves_thread(self):
         construction = HERE / "construction"
         source = (construction / "target.mrg").read_text(encoding="utf-8")
