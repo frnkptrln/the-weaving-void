@@ -26,7 +26,9 @@ def interpret(file_path):
         match_found = False
         for token, bf_char in tokens:
             if lower_source.startswith(token, i):
-                # Ensure word boundary (must not be followed by alphabet)
+                # Ensure word boundary (no letter directly before or after the name)
+                if i > 0 and lower_source[i - 1].isalpha():
+                    continue
                 end_pos = i + len(token)
                 if end_pos == len(lower_source) or not lower_source[end_pos].isalpha():
                     bf_code += bf_char
