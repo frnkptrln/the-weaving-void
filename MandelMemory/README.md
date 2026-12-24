@@ -18,6 +18,7 @@ Memory operations (writing with `+` or `-`) are only possible if the current poi
 | `+` | **Perturb Up**: Increment the value at the current coordinate $z$ (+1). |
 | `-` | **Perturb Down**: Decrement the value at the current coordinate $z$ (-1). |
 | `!` | **Observe**: Output the value at the current coordinate $z$ as an ASCII character. |
+| `?` | **Conditional**: Execute the next command only if the value at the current coordinate $z$ is greater than 0; otherwise skip it. |
 | `[` / `]` | **Fluctuate**: Loop while the value at the current coordinate $z$ is greater than 0. |
 
 ## Usage
@@ -37,7 +38,7 @@ The visualizer generates a map showing the coordinates of all variables that wer
 ```mandelmemory
 # Build 77 at the stable coordinate 0.1 and output 'M'.
 T(0)
-++++++
++++++++
 [
   T(0.1)
   +++++++++++
